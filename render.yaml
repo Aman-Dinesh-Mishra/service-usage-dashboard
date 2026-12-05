@@ -1,9 +1,9 @@
-﻿services:
+services:
   - type: web
     name: service-usage-dashboard
     runtime: node
     plan: free
-    buildCommand: npm ci && npm run build
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
