@@ -1,8 +1,14 @@
-﻿# Service Usage Dashboard
+# Service Usage Dashboard
 
 A small React, TypeScript, Vite and Express dashboard for the supplied October 2026 service usage data.
 
-## Run
+## Live dashboard
+
+[Open the Service Usage Dashboard](https://service-usage-dashboard-7mma.onrender.com/)
+
+The dashboard and API are deployed together as a public Render web service. The service uses Render's Free plan and may spin down during inactivity, which can delay the first request after a quiet period. The app has no authentication; it currently uses the supplied sample dataset.
+
+## Run locally
 
 Requirements: Node.js 20 or newer.
 
@@ -11,7 +17,11 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. The Vite server proxies `/api` requests to Express on port 3001. `npm start` runs the API on port 3001 after installing dependencies.
+Open http://localhost:5173. The Vite server proxies `/api` requests to Express on port 3001. `npm start` runs Express locally on port 3001.
+
+## Render deployment
+
+Render uses the root `render.yaml` Blueprint to create one Node web service. The build command installs the development dependencies required by TypeScript, runs the tests, then typechecks and builds the frontend. Express serves the built dashboard and API from the same origin. The health check is `/api/health`.
 
 ## API
 
